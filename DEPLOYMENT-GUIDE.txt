@@ -1,0 +1,15 @@
+GO4GURU CARNATIC LANDING PAGE - DEPLOYMENT NOTES
+
+Files: index.html, api/submit-lead.js, AppsScript.gs, go4guru-logo.png, webinar-poster.jpg, webinar.mp4.
+
+Form fields: Parent/guardian name, student name, US phone, email, state, course. Student grade and preferred teaching language are removed from the page and submission payload.
+
+VERCEL: Deploy this folder to the existing Vercel project. Add APPS_SCRIPT_URL in Project Settings > Environment Variables using the deployed Apps Script Web App /exec URL. Redeploy after setting it.
+
+APPS SCRIPT: Paste AppsScript.gs into the Apps Script project for the intended Carnatic leads spreadsheet. Verify SHEET_ID and SHEET_NAME before deploying. The sheet ID is carried forward from the earlier script and must be confirmed. Deploy as a Web app, execute as the sheet-owning account, and authorize access. Put its /exec URL in Vercel as APPS_SCRIPT_URL.
+
+GTM: Container GTM-K8KFJ5ZL is in index.html. The site pushes go4guru_demo_form_success only after the API confirms the Apps Script save. Kay Sir must create a Custom Event trigger for that exact name and attach the Google Ads conversion tag: ID 18602877995, label 6rstCN-V88EdEKvIxaZF, value 1.0 INR. Conversion Linker should fire on all pages.
+
+Test a valid submission and verify the sheet row. Test invalid email/phone and confirm no row/conversion. Use GTM Preview/Tag Assistant to verify one conversion only after successful save.
+
+Not yet deployed or live-tested. If the existing sheet has old Grade/Language columns, this form will leave them blank.
